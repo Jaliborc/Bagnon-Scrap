@@ -13,21 +13,24 @@ local Label = '|TInterface/Addons/Scrap2/art/scrap-small:16:16|t Scrap2'
 
 --[[ Buttons ]]--
 
+local GetItem = Spotlight.GetItem
+function Spotlight:GetItem(button)
+	if button.GetSlot == BagBrother.Item.GetSlot then
+		local id = button.info and button.info.itemID
+		if id and not button:IsCached() and button.__index == BagBrother.ContainerItem then
+			return id, ItemLocation:CreateFromBagAndSlot(button:GetSlot())
+		end
+		return id
+	end
+	return GetItem(self, button)
+end
+
 hooksecurefunc(BagBrother.Item, 'UpdateBorder', function(button)
 	local icon = Spotlight.Buttons[button]
 	if icon then
-		if icon:IsShown() then
-			button.QuestBang:Hide()
-			button.JunkIcon:Hide()
-		end
-
-		if icon.Glow:IsShown() then
-			button.IconBorder:Hide()
-			button.IconGlow:Hide()
-			button.JunkIcon:Hide()
-
-			--button.IconOverlay:SetDesaturated(true)
-		end
+		button.IconBorder:SetAlpha(icon.Glow:IsShown() and 0 or 1)
+		button.IconGlow:SetAlpha(icon.Glow:IsShown() and 0 or 1)
+		button.QuestBang:SetAlpha(icon:IsShown() and 0 or 1)
 	end
 end)
 
