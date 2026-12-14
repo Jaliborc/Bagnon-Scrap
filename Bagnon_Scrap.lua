@@ -7,7 +7,7 @@ local BagBrother = Bagnon or Bagnonium
 if not BagBrother then return end
 
 local Plugin = Scrap2:NewModule('BagBrother')
-local Spotlight, Rules = Scrap2.Spotlight, BagBrother.Rules
+local Spotlight, Sorting, Rules = Scrap2.Spotlight, BagBrother.Sorting, BagBrother.Rules
 local Label = '|TInterface/Addons/Scrap2/art/scrap-small:16:16|t Scrap2'
 
 
@@ -37,6 +37,24 @@ hooksecurefunc(BagBrother.ContainerItem, 'UpdateGlow', function(button)
 		button.NewItemTexture:SetAtlas('bags-glow-white')
 	end
 end)
+
+
+--[[ Sorting ]]--
+
+local GetSpaces = Sorting.GetSpaces
+tinsert(Sorting.Properties, 1, 'scrapTag')
+
+function Sorting:GetSpaces(...)
+	local spaces = GetSpaces(self, ...)
+	for _, space in ipairs(spaces) do
+		local item = space.item
+		if item.itemID then
+			local tag = Scrap2:GetTag(item.itemID, ItemLocation:CreateFromBagAndSlot(space.bag, space.slot))
+			item.scrapTag = tag == 0 and math.huge or tag
+		end
+	end
+	return spaces
+end
 
 
 --[[ Rules ]]--
