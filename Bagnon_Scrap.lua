@@ -3,15 +3,18 @@
 	All Rights Reserved
 --]]
 
-local Icons = Scrap2.Spotlight.Buttons
-local Addon = Bagnon or Bagnonium
-if not Addon then return end
+local BagBrother = Bagnon or Bagnonium
+if not BagBrother then return end
+
+local Plugin = Scrap2:NewModule('BagBrother')
+local Spotlight, Rules = Scrap2.Spotlight, BagBrother.Rules
+local Label = '|TInterface/Addons/Scrap2/art/scrap-small:16:16|t Scrap2'
 
 
 --[[ Buttons ]]--
 
-hooksecurefunc(Addon.Item, 'UpdateBorder', function(button)
-	local icon = Icons[button]
+hooksecurefunc(BagBrother.Item, 'UpdateBorder', function(button)
+	local icon = Spotlight.Buttons[button]
 	if icon then
 		if icon:IsShown() then
 			button.QuestBang:Hide()
@@ -28,13 +31,35 @@ hooksecurefunc(Addon.Item, 'UpdateBorder', function(button)
 	end
 end)
 
-hooksecurefunc(Addon.ContainerItem, 'UpdateGlow', 
-	local icon = Icons[button]
+hooksecurefunc(BagBrother.ContainerItem, 'UpdateGlow', function(button)
+	local icon = Spotlight.Buttons[button]
 	if icon and icon.Glow:IsShown() then
-		self.NewItemTexture:SetAtlas('bags-glow-white')
+		button.NewItemTexture:SetAtlas('bags-glow-white')
 	end
 end)
 
 
 --[[ Rules ]]--
 
+local function RefreshRules()
+	for id, rule in Rules:Iterate() do
+		if rule.group == Label then
+			Rules:Unregister(id)
+		end
+	end
+
+	for id, tag in Scrap2:IterateTags() do
+		if id > 0 and Scrap2:IsTagEnabled(id) then
+			Rules:Register {
+				id = 'scrap#' .. id,
+				group = Label,
+				title = tag.name,
+				icon = tag.icon or tag.atlas,
+				macro = format('return Scrap2:GetTag(info.itemID) == %d', id)
+			}
+		end
+	end
+end
+
+Plugin:ContinueOn('PLAYER_ENTERING_WORLD', RefreshRules)
+Plugin:RegisterSignal('TAGS_CHANGED', RefreshRules)
