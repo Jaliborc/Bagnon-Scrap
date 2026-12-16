@@ -8,10 +8,9 @@ if not BagBrother then return end
 
 local Plugin = Scrap2:NewModule('BagBrother')
 local Spotlight, Sorting, Rules = Scrap2.Spotlight, BagBrother.Sorting, BagBrother.Rules
-local Label = '|TInterface/Addons/Scrap2/art/scrap-small:16:16|t Scrap2'
 
 
---[[ Buttons ]]--
+--[[ Item Buttons ]]--
 
 local GetItem = Spotlight.GetItem
 function Spotlight:GetItem(button)
@@ -62,6 +61,7 @@ end
 
 --[[ Rules ]]--
 
+local Label = '|TInterface/Addons/Scrap2/art/scrap-small:16:16|t Scrap2'
 local function RefreshRules()
 	for id, rule in Rules:Iterate() do
 		if rule.group == Label then
