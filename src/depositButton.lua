@@ -1,6 +1,8 @@
 --[[
 	Copyright 2008-2026 João Cardoso
 	All Rights Reserved
+
+	feature still in development, not ready yet
 --]]
 
 local BagBrother = Bagnon or Bagnonium
