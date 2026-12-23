@@ -1,48 +1,47 @@
 --[[
 	Copyright 2008-2026 João Cardoso
 	All Rights Reserved
-
-	feature still in development, not ready yet
 --]]
 
 local BagBrother = Bagnon or Bagnonium
 if not BagBrother then return end
 
+local Deposit = Scrap2:NewModule('BagBrotherDeposit', BagBrother.Tipped:NewClass('Scrap2Deposit', 'Button', Bagnon and 'BagnonButtonTemplate' or 'BagnoniumSortButtonTemplate'))
+Deposit.Tags = {bank = {25, 30}, guild = {35}}
+
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local C = LibStub('C_Everywhere')
 
-local DepositButton = BagBrother.Tipped:NewClass('Scrap2DepositButton', 'Button', Bagnon and 'BagnonButtonTemplate')
-DepositButton.Tags = {bank = {25, 30}, guild = {35}}
-DepositButton.Tag = Scrap2.Tag
 
-local NewFrame = BagBrother.Frame.New
-function BagBrother.Frame:New(...)
-	local f = NewFrame(self, ...)
-	if DepositButton.Tags[f.id] then
-		local GetExtraButtons = f.GetExtraButtons
-		function f:GetExtraButtons()
-			local buttons = GetExtraButtons(self)
-			tinsert(buttons, self:GetWidget('Scrap2DepositButton'))
-			return buttons
+--[[ Construct ]]--
+
+function Deposit:OnLoad()
+	self:RegisterEvent('ADDON_LOADED', function(self, addon)
+		if addon == (BagBrother.Name .. '_Bank') then
+			BagBrother.Bank.MenuButtons[2] = function(f) return f.profile.deposit and self(f) end
+		elseif addon == (BagBrother.Name .. '_GuildBank') then
+			tinsert(BagBrother.Guild.MenuButtons, self)
 		end
-	end
-	return f
+	end)
 end
 
-
---[[ Overrides ]]--
-
-function DepositButton:New(parent)
-	local b = self:Super(DepositButton):New(parent)
+function Deposit:New(parent)
+	local b = self:Super(Deposit):New(parent)
 	if b.Icon then
-		b.Icon:SetTexture('Interface\\Addons\\Scrap2\\art\\scrap-small')
+		b.Icon:SetTexture('Interface\\Addons\\Bagnon_Scrap\\art\\deposit')
 	else
-
+		b:SetNormalTexture('Interface\\Addons\\Bagnon_Scrap\\art\\deposit-box')
+		b:SetPushedTexture('Interface\\Addons\\Bagnon_Scrap\\art\\deposit-box-pushed')
+		b:GetNormalTexture():SetSize(27, 27)
+		b:GetPushedTexture():SetSize(27, 27)
 	end
 	return b
 end
 
-function DepositButton:OnClick(button)
+
+--[[ Interaction ]]--
+
+function Deposit:OnClick(button)
 	if button == 'RightButton' then
 		Scrap2:ToggleWindow()
 	else
@@ -54,22 +53,22 @@ function DepositButton:OnClick(button)
 	end
 end
 
-function DepositButton:OnEnter()
+function Deposit:OnEnter()
 	self:RegisterEvent('BAG_UPDATE_DELAYED', 'UpdateTooltip')
 	self:RegisterSignal('LIST_CHANGED', 'UpdateTooltip')
 	self:RegisterSignal('TAGS_CHANGED', 'UpdateTooltip')
 	self:UpdateTooltip()
 end
 
-function DepositButton:OnLeave()
-	self:Super(DepositButton):OnLeave()
+function Deposit:OnLeave()
+	self:Super(Deposit):OnLeave()
 	self:UnregisterAll()
 end
 
 
 --[[ API ]]--
 
-function DepositButton:UpdateTooltip()
+function Deposit:UpdateTooltip()
 	local lines = {}
 	local counts = {}
 
@@ -92,7 +91,7 @@ function DepositButton:UpdateTooltip()
 	self:ShowTooltip(GUILDCONTROL_DEPOSIT_ITEMS, unpack(lines))
 end
 
-function DepositButton:CanDeposit(id)
+function Deposit:CanDeposit(id)
 	if not self:IsCached() and Scrap2:IsTagEnabled(id) then
 		if id == 35 then
 			local tab = GetCurrentGuildBankTab()
@@ -106,4 +105,4 @@ function DepositButton:CanDeposit(id)
 	end
 end
 
-DepositButton.OnHide = DepositButton.OnLeave
+Deposit.OnHide = Deposit.OnLeave

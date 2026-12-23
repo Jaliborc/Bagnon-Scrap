@@ -1,4 +1,4 @@
-![Sorting bags by Scrap2 tag in Bagnon, with Disenchant and Mail tabs.](https://cdn.jsdelivr.net/gh/Jaliborc/Scrap@web/sorting.webp)
+![](https://cdn.jsdelivr.net/gh/Jaliborc/Scrap@web/sorting.webp)
 
 [![Install](https://img.shields.io/badge/install-curseforge-f16436)](https://www.curseforge.com/wow/addons/bagnon-scrap)
 [![Patreon](https://img.shields.io/badge/news-patreon-ff424d)](https://www.patreon.com/jaliborc)
@@ -11,3 +11,5 @@ This plugin brings [**Scrap2**](https://www.curseforge.com/wow/addons/scrap) tag
 At the bank, it replaces basic deposit with a **Scrap2 deposit button**. One click sends tagged items to your personal, Warband or guild bank according to their tags. You can also create **dedicated tabs** for each of your Scrap2 tags.
 
 ##### ¹ Requires "Blizzard Sorting" to be disabled. Right-click sorting button to disable.
+
+![](https://cdn.jsdelivr.net/gh/Jaliborc/Bagnon-Scrap@web/deposit.webp)

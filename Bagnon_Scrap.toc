@@ -9,6 +9,7 @@
 ## Dependencies: Scrap, BagBrother
 ## OptionalDeps: Bagnon, Bagnonium
 ## Interface: 120107, 50504, 40402, 30404, 20506, 16001, 11509
-## Version: 0.0.0 (beta)
+## Version: 0.1 (beta)
 
 src/main.lua
+src/depositButton.lua
