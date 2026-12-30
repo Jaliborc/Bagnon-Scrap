@@ -61,7 +61,7 @@ end
 
 --[[ Rules ]]--
 
-local Label = '|TInterface/Addons/Scrap2/art/scrap-small:16:16|t Scrap2'
+local Label = '|TInterface/Addons/Scrap/art/scrap-small:16:16|t Scrap2'
 local function RefreshRules()
 	for id, rule in Rules:Iterate() do
 		if rule.group == Label then
